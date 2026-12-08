@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ANIMATIONS & MOTION SYSTEM
+   Respects prefers-reduced-motion and uses GPU-composited transforms/opacity
+   ========================================================================== */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseEmerald {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes spinLoop {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Subtle Hero Entrance */
+.hero-reveal {
+  opacity: 0;
+  animation: heroFadeUp 0.65s var(--ease-out) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Pulsing Availability Indicator */
+.pulse-dot {
+  animation: pulseEmerald 2.4s ease-in-out infinite;
+}
+
+/* Scroll Cue Bob */
+.scroll-cue .scroll-circle svg {
+  animation: gentleBob 2.2s ease-in-out infinite;
+}
+
+/* Loading Spinner */
+.spinner {
+  animation: spinLoop 0.8s linear infinite;
+}
+
+/* IntersectionObserver Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .pulse-dot,
+  .scroll-cue .scroll-circle svg {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,116 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   Mobile, Tablet, Laptop & Desktop Reflows with Zero Horizontal Overflow
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolkit-row {
+    grid-template-columns: 44px 1fr 1.2fr;
+    gap: 1rem 1.4rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-portrait-col {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .portrait-frame {
+    width: min(100%, 300px);
+  }
+
+  .about-grid,
+  .projects-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolkit-row {
+    grid-template-columns: 36px 1fr;
+    gap: 0.85rem 1rem;
+  }
+
+  .toolkit-badges {
+    grid-column: 2;
+  }
+
+  .dialog-meta-grid,
+  .dialog-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 66px;
+  }
+
+  .live-clock {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: 2rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .goal-box,
+  .form-row-2,
+  .project-highlights,
+  .certs-grid,
+  .github-stats-row,
+  .repo-list {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .toolkit-row {
+    grid-template-columns: 1fr;
+    padding-inline: 0.25rem;
+  }
+
+  .toolkit-badges {
+    grid-column: auto;
+  }
+
+  .projects-cta-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
