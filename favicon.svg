@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#070a09"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#emeraldGrad)" stroke-width="2" opacity="0.65"/>
+  <path d="M14 21H34V26H26.5V45H21.5V26H14V21Z" fill="#f4f7f5"/>
+  <path d="M37 21H48V37.5C48 42.5 44.6 45.5 39.4 45.5C36.6 45.5 34.4 44.6 32.9 43.1L35.9 39.3C36.8 40.2 37.9 40.7 39.2 40.7C41.5 40.7 42.8 39.4 42.8 37V26H37V21Z" fill="url(#emeraldGrad)"/>
+</svg>
